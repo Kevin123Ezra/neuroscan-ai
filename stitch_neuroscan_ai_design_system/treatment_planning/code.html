@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#ffb595",
+                    "on-error": "#690005",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-secondary-fixed": "#002113",
+                    "secondary": "#4edea3",
+                    "outline-variant": "#414755",
+                    "on-tertiary-fixed-variant": "#7c2e00",
+                    "surface-bright": "#3a3939",
+                    "surface-container-high": "#2a2a2a",
+                    "on-primary": "#002e69",
+                    "inverse-on-surface": "#313030",
+                    "surface-container-low": "#1c1b1b",
+                    "on-background": "#e5e2e1",
+                    "inverse-primary": "#005bc1",
+                    "secondary-fixed": "#6ffbbe",
+                    "tertiary-fixed-dim": "#ffb595",
+                    "inverse-surface": "#e5e2e1",
+                    "surface-container-lowest": "#0e0e0e",
+                    "surface-container-highest": "#353534",
+                    "tertiary-fixed": "#ffdbcc",
+                    "on-tertiary-fixed": "#351000",
+                    "on-surface-variant": "#c1c6d7",
+                    "surface-variant": "#353534",
+                    "on-tertiary": "#571e00",
+                    "surface-container": "#201f1f",
+                    "on-error-container": "#ffdad6",
+                    "secondary-container": "#00a572",
+                    "primary-fixed": "#d8e2ff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "tertiary-container": "#ef6719",
+                    "primary": "#adc6ff",
+                    "error-container": "#93000a",
+                    "on-primary-container": "#00285c",
+                    "outline": "#8b90a0",
+                    "surface-dim": "#131313",
+                    "on-primary-fixed": "#001a41",
+                    "background": "#131313",
+                    "on-surface": "#e5e2e1",
+                    "primary-container": "#4b8eff",
+                    "error": "#ffb4ab",
+                    "surface-tint": "#adc6ff",
+                    "on-secondary-container": "#00311f",
+                    "primary-fixed-dim": "#adc6ff",
+                    "on-primary-fixed-variant": "#004493",
+                    "on-tertiary-container": "#4c1a00",
+                    "on-secondary": "#003824",
+                    "surface": "#131313"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "container-padding": "24px",
+                    "unit": "8px",
+                    "card-gap": "24px"
+            },
+            "fontFamily": {
+                    "h1-mobile": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "h2": ["Inter"],
+                    "data-mono": ["Inter"],
+                    "h1": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "h1-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "h1": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-panel-high {
+            backdrop-filter: blur(32px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .primary-glow {
+            box-shadow: 0 0 15px rgba(173, 198, 255, 0.3);
+        }
+        .secondary-glow {
+            box-shadow: 0 0 15px rgba(78, 222, 163, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(173, 198, 255, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 backdrop-blur-md bg-surface/40 border-b border-white/10 flex justify-between items-center px-container-padding py-unit h-16">
+<div class="flex items-center gap-4">
+<button class="hover:bg-white/5 transition-colors p-2 rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-h2 text-h2 text-primary">Treatment Plan</h1>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden md:block text-right">
+<p class="font-label-caps text-label-caps text-on-surface">Dr. Sarah Chen</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Neuro-Oncology</p>
+</div>
+<div class="w-10 h-10 rounded-full border border-primary/30 overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A professional close-up portrait of a female doctor in her late 30s with short dark hair, wearing a white lab coat and a stethoscope. The background is a clean, modern medical laboratory with soft blue ambient lighting and glass surfaces, maintaining a professional and technologically advanced clinical aesthetic consistent with the dark medical UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_rMq18ADG4V7-o-uc3NsYMVb0lMtzjvd_qzw4XYyn5GXpt37x5v3_6COZBWoEK9kJL4p8KRp1_xFuP7Zi6d1miwNTWD0vcIPrt4N0g7pytseiF5J3tuO4aWrlUHa29SSAAt1zzddU5PoFbp4mC6fzmUKnueD-bJak_jmFt0AT-GYOT37kWS7TTKUUSlxWeoIFOG5mx9nkTc5ErJyih2vG_dPiwqMan5nQ5QFbbwqFjTOwg4SCV24eTUPebqjlpb1t2fYio_K-MHMt"/>
+</div>
+</div>
+</header>
+<main class="mt-20 px-container-padding max-w-7xl mx-auto space-y-gutter">
+<!-- Workflow Progress / Tumor Selection Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Tumor Selection Cards -->
+<div class="lg:col-span-4 space-y-unit">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant px-1">Selected Region of Interest</h3>
+<div class="space-y-unit">
+<!-- Active Card -->
+<div class="glass-panel p-4 rounded-xl border-l-4 border-l-primary relative group cursor-pointer active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-2">
+<span class="font-data-mono text-data-mono text-primary">ROI_001_LEFT_FRONTAL</span>
+<span class="bg-primary/20 text-primary text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-tighter">Primary Focus</span>
+</div>
+<div class="h-32 w-full rounded-lg bg-black/40 overflow-hidden mb-3 border border-white/5">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A highly detailed cross-sectional MRI brain scan showing a localized area highlighted with a subtle blue neon glow, indicating a tumor region in the left frontal lobe. The image is rendered with a high-contrast clinical monochrome aesthetic, with professional anatomical annotations and a soft digital noise texture to simulate a real diagnostic display." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClnwhZuLylAmIdhxvLI5FYl-yawLbyy5K3mh2GHq9oqHOWTgqGs8kdRi_hxAsm66r6TbJ6Dm4h_XY9SD5rjtLJDWxuCEP_FHXWf-UMSevfxjHetUoskDCW7kJlm36enXTv55qMWUg8YtNISq4UqHrcbxT4jJbSMrEx2nXzWLcV6gZkFL8mMNo-IseS-TQ2FC3IsTnFzX2mtQ_Dov4C7GJxQmMA1Qk2u-waJ03OsvKwx5_f8WE7GVwsFX-_aUqnQc4QYl6kYznd9Xks"/>
+</div>
+<div class="flex justify-between items-center text-[12px]">
+<span class="text-on-surface-variant">Volume: 12.4 cm³</span>
+<span class="text-secondary font-bold">Contrast-Enhanced</span>
+</div>
+</div>
+<!-- Inactive Card -->
+<div class="glass-panel p-4 rounded-xl opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="font-data-mono text-data-mono text-on-surface-variant">ROI_002_PERIVENTRICULAR</span>
+</div>
+<div class="flex gap-3 items-center">
+<div class="w-16 h-16 rounded bg-black/40 border border-white/5 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A macro detail of a clinical MRI scan focusing on the periventricular region of a human brain, presented in grayscale with high technical clarity. The lighting is clinical and sharp, emphasizing the delicate brain structures and subtle tissue variations for a sophisticated diagnostic feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7hUH7CiaOHU3F4GlqK04zdoikCnjtZS2DEaooVC3LQWPj75SnpGfmaY778SDumr3LPqAVc_oOSdk8mwAdq_TgxIvFv5xn4V7-z36eR1vokG6uVpvZdtcpZzHqoMZ0mIzgPDeW3fvO5Gq-f5zKGSjXhui83qbOUMECSXqiK3dtzXQAx8xJkLZiOIltA8SqBJl8WhItou_YmFdKZPRAPfTx-uaC8i35B1U3rfTD_KRdBrkf4bCGByavVjydXIblqQdP9TrPXy-DT4G5"/>
+</div>
+<div class="text-[12px] space-y-1">
+<p class="text-on-surface">Sub-centimeter lesion</p>
+<p class="text-on-surface-variant italic">Observation Recommended</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Analysis & Results Panel -->
+<div class="lg:col-span-8 flex flex-col gap-gutter">
+<div class="glass-panel-high rounded-2xl overflow-hidden flex flex-col h-full">
+<!-- Tabs -->
+<div class="flex border-b border-white/10">
+<button class="px-6 py-4 text-primary font-bold border-b-2 border-primary bg-primary/5">Analysis Summary</button>
+<button class="px-6 py-4 text-on-surface-variant hover:text-on-surface transition-colors">Digital Twin Simulation</button>
+</div>
+<div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-8 h-full">
+<!-- Left: Summary & Risks -->
+<div class="space-y-6">
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-3 uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">biotech</span>
+                                    AI Key Findings
+                                </h4>
+<div class="bg-black/20 rounded-xl p-4 border border-white/5">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                                        The analysis indicates a <span class="text-secondary font-bold">Glioblastoma (WHO Grade IV)</span> signature with 94.2% confidence. Peripheral vascularization suggests rapid proliferation. No midline shift observed currently, but significant edema present in the left frontal lobe.
+                                    </p>
+</div>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-4 uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+                                    Risk Assessment
+                                </h4>
+<div class="space-y-4">
+<div class="space-y-1">
+<div class="flex justify-between text-[12px] px-1">
+<span class="text-on-surface-variant">Growth Rate Velocity</span>
+<span class="text-error font-bold">Critical (8.2mm/mo)</span>
+</div>
+<div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full w-[85%]"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[12px] px-1">
+<span class="text-on-surface-variant">Treatment Resistance (MGMT)</span>
+<span class="text-tertiary font-bold">Moderate (42%)</span>
+</div>
+<div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full w-[42%]"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[12px] px-1">
+<span class="text-on-surface-variant">Functional Area Proximity</span>
+<span class="text-secondary font-bold">Low Impact</span>
+</div>
+<div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full w-[15%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Recommendations -->
+<div class="flex flex-col">
+<h4 class="font-label-caps text-label-caps text-primary mb-3 uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">medical_services</span>
+                                Proposed Next Steps
+                            </h4>
+<div class="flex-grow space-y-3 custom-scrollbar overflow-y-auto pr-2">
+<div class="flex gap-4 p-3 rounded-lg border border-white/5 bg-white/5 hover:bg-white/10 transition-colors cursor-default group">
+<div class="w-10 h-10 shrink-0 flex items-center justify-center rounded-full bg-primary-container/20 text-primary">
+<span class="material-symbols-outlined">surgical</span>
+</div>
+<div>
+<p class="font-bold text-on-surface text-[14px]">Surgical Resection</p>
+<p class="text-[12px] text-on-surface-variant">Immediate debulking surgery recommended within 48-72 hours to reduce intracranial pressure.</p>
+</div>
+</div>
+<div class="flex gap-4 p-3 rounded-lg border border-white/5 bg-white/5 hover:bg-white/10 transition-colors cursor-default group">
+<div class="w-10 h-10 shrink-0 flex items-center justify-center rounded-full bg-secondary-container/20 text-secondary">
+<span class="material-symbols-outlined">productivity</span>
+</div>
+<div>
+<p class="font-bold text-on-surface text-[14px]">Fractionated Radiotherapy</p>
+<p class="text-[12px] text-on-surface-variant">Post-operative course of 60 Gy in 30 fractions to the resection cavity and 2cm margin.</p>
+</div>
+</div>
+<div class="flex gap-4 p-3 rounded-lg border border-white/5 bg-white/5 hover:bg-white/10 transition-colors cursor-default group">
+<div class="w-10 h-10 shrink-0 flex items-center justify-center rounded-full bg-tertiary-container/20 text-tertiary">
+<span class="material-symbols-outlined">medication</span>
+</div>
+<div>
+<p class="font-bold text-on-surface text-[14px]">Temozolomide Regimen</p>
+<p class="text-[12px] text-on-surface-variant">Concurrent chemotherapy starting with surgery recovery completion.</p>
+</div>
+</div>
+<div class="flex gap-4 p-3 rounded-lg border border-white/5 bg-white/5 hover:bg-white/10 transition-colors cursor-default group">
+<div class="w-10 h-10 shrink-0 flex items-center justify-center rounded-full bg-white/10 text-on-surface-variant">
+<span class="material-symbols-outlined">genetics</span>
+</div>
+<div>
+<p class="font-bold text-on-surface text-[14px]">Genomic Profiling</p>
+<p class="text-[12px] text-on-surface-variant">Expedited molecular testing for EGFR and PTEN mutations to refine targeted therapy options.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="mt-auto p-6 bg-surface-container-low/40 border-t border-white/10 flex flex-col sm:flex-row gap-4 justify-between items-center">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-on-surface transition-colors px-6 py-2 border border-white/10 rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+<span class="font-label-caps text-label-caps">Generate Again</span>
+</button>
+<button class="w-full sm:w-auto bg-secondary hover:bg-secondary-fixed-dim text-on-secondary-container font-bold px-8 py-3 rounded-full flex items-center justify-center gap-2 secondary-glow active:scale-95 transition-all">
+<span class="material-symbols-outlined">download</span>
+                            Download PDF Report
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Metadata Bento Section -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="glass-panel p-4 rounded-xl flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">history</span>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Last Updated</p>
+<p class="font-data-mono text-data-mono text-on-surface">OCT 24, 2023 - 14:32</p>
+</div>
+</div>
+<div class="glass-panel p-4 rounded-xl flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">security</span>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Protocol Integrity</p>
+<p class="font-data-mono text-data-mono text-on-surface">Verified (HIPAA-Secure)</p>
+</div>
+</div>
+<div class="glass-panel p-4 rounded-xl flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">model_training</span>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">AI Engine</p>
+<p class="font-data-mono text-data-mono text-on-surface">MedX-Gen4 (v2.1.0)</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 backdrop-blur-lg bg-surface-container-low/60 border-t border-white/10 flex justify-around items-center px-4 py-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-secondary transition-all active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-secondary transition-all active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span class="font-label-caps text-label-caps mt-1">Analysis</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container/40 text-on-secondary-container rounded-full p-2 ring-1 ring-secondary/20 active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-label-caps text-label-caps mt-1">Treatment</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-secondary transition-all active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">info</span>
+<span class="font-label-caps text-label-caps mt-1">About</span>
+</a>
+</nav>
+<!-- Visual Polish: Background Glows -->
+<div class="fixed top-1/4 -right-24 w-96 h-96 bg-primary/5 blur-[120px] rounded-full -z-10"></div>
+<div class="fixed bottom-1/4 -left-24 w-96 h-96 bg-secondary/5 blur-[120px] rounded-full -z-10"></div>
+<script>
+        // Micro-interaction for Treatment list items
+        document.querySelectorAll('.proposed-step').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.classList.add('glass-panel-high');
+            });
+            item.addEventListener('mouseleave', () => {
+                item.classList.remove('glass-panel-high');
+            });
+        });
+
+        // Simple tab switching logic simulation (visual only)
+        const tabs = document.querySelectorAll('.tab-btn');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('text-primary', 'font-bold', 'border-b-2', 'border-primary', 'bg-primary/5');
+                    t.classList.add('text-on-surface-variant');
+                });
+                tab.classList.add('text-primary', 'font-bold', 'border-b-2', 'border-primary', 'bg-primary/5');
+                tab.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clinical Ether | About Us</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-background": "#e5e2e1",
+                    "surface": "#131313",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-container": "#4c1a00",
+                    "on-surface-variant": "#c1c6d7",
+                    "on-tertiary-fixed": "#351000",
+                    "primary": "#adc6ff",
+                    "surface-container": "#201f1f",
+                    "inverse-surface": "#e5e2e1",
+                    "surface-dim": "#131313",
+                    "secondary": "#4edea3",
+                    "tertiary-fixed": "#ffdbcc",
+                    "on-secondary-fixed": "#002113",
+                    "on-primary": "#002e69",
+                    "on-error": "#690005",
+                    "inverse-on-surface": "#313030",
+                    "outline": "#8b90a0",
+                    "tertiary-container": "#ef6719",
+                    "tertiary-fixed-dim": "#ffb595",
+                    "tertiary": "#ffb595",
+                    "primary-fixed-dim": "#adc6ff",
+                    "primary-fixed": "#d8e2ff",
+                    "secondary-container": "#00a572",
+                    "surface-container-highest": "#353534",
+                    "outline-variant": "#414755",
+                    "on-secondary-container": "#00311f",
+                    "on-primary-fixed-variant": "#004493",
+                    "on-surface": "#e5e2e1",
+                    "surface-container-high": "#2a2a2a",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed-variant": "#7c2e00",
+                    "on-tertiary": "#571e00",
+                    "surface-tint": "#adc6ff",
+                    "surface-container-lowest": "#0e0e0e",
+                    "surface-container-low": "#1c1b1b",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-bright": "#3a3939",
+                    "on-primary-fixed": "#001a41",
+                    "background": "#131313",
+                    "error-container": "#93000a",
+                    "primary-container": "#4b8eff",
+                    "on-primary-container": "#00285c",
+                    "on-secondary": "#003824",
+                    "inverse-primary": "#005bc1",
+                    "surface-variant": "#353534",
+                    "secondary-fixed": "#6ffbbe"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "gutter": "16px",
+                    "container-padding": "24px",
+                    "card-gap": "24px"
+            },
+            "fontFamily": {
+                    "h2": ["Inter"],
+                    "h1-mobile": ["Inter"],
+                    "h1": ["Inter"],
+                    "data-mono": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h1-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "h1": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-accent {
+            box-shadow: 0 0 20px rgba(173, 198, 255, 0.15);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #adc6ff 0%, #4edea3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .background-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            filter: grayscale(0.5) contrast(1.2);
+            opacity: 0.4;
+        }
+        .medical-grid {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="medical-grid">
+<!-- Background Asset -->
+<div class="background-canvas">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhRBY66Hoz0baZidFAhW7ku8Q0psUPQpz9MBb6OCPV3EEYJE83iRPXh3188y7x93FZBR1QMp6gUR3LG5e3SK0qtRzPbtiO04cgsO5WGWEz8WjEdQTorwpdFFPIo69RJ4YWuiWfx7u1zIPLMZTpX6KPs_wu0bT1ZWPIjHPCsGGttJSpwLZH5ztZLuJRuv8t5Y--WMOrq-JpvBHJ-45u7zok7Wxd7DREz2PHu_TVV4WNBchT0ipeKVceLKgOLn1g71SiTgIxX_6IMrIO"/>
+</div>
+<!-- Top Navigation Bar -->
+<header class="w-full top-0 sticky z-50 bg-surface/40 backdrop-blur-xl border-b border-on-surface/10 shadow-[0_0_20px_rgba(173,198,255,0.1)]">
+<div class="flex justify-between items-center px-container-padding h-20 w-full">
+<div class="text-h2 font-h2 text-primary tracking-tight">
+                Clinical Ether
+            </div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#">Home</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#">Analysis</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#">Treatment</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md transition-colors duration-300" href="#">About</a>
+</nav>
+<div class="flex items-center space-x-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary/30">
+<img class="w-full h-full object-cover" data-alt="Professional clinical avatar for a specialist doctor, clean medical background, soft studio lighting, focused gaze, high resolution medical aesthetic portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8KGDxwNb5F4rSZi_SEd2wTobjoF57MWlFOqn98-KAWtpbdAMXfuY-ERXpoHwPU-BkDYtO99GkE0LdcO9hTwePX4sKIDQ4SSxangmZ8TjsqGo9dSsiVwcATrjbttIIObiJm4CDEARZAcaHDEtkM4bCyTA3r2QO3mED-8xCfy45c8BHkg5srqzdR1AM6EdeVtoBwMS7td0WDdjFiNuamZRLyoA20c6wkSHZMnmqRUmbQZ7IMoFQf61aDpTyHuHTwpXJAfn0qilDYxrl"/>
+</div>
+</div>
+</div>
+</header>
+<main class="relative z-10 pt-20 pb-32">
+<div class="max-w-5xl mx-auto px-container-padding">
+<!-- Hero Section -->
+<section class="mb-24">
+<div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 mb-6">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-label-caps font-label-caps text-primary">MISSION BRIEF 2024</span>
+</div>
+<h1 class="font-h1 text-h1 text-on-surface mb-8 max-w-3xl leading-tight">
+                    Our Mission: <span class="text-gradient">Advancing Neuro-Diagnosis</span> through computational excellence.
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+                    At Clinical Ether, we bridge the gap between complex neurological data and actionable medical insights. Our focus is the relentless pursuit of diagnostic precision using state-of-the-art neural architectures.
+                </p>
+</section>
+<!-- Text-Focused Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-card-gap">
+<!-- Precision Intelligence Card -->
+<div class="md:col-span-8 glass-panel p-10 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[120px] text-primary" style="font-variation-settings: 'FILL' 1;">neurology</span>
+</div>
+<h2 class="font-h2 text-h2 text-primary mb-6">Precision-Engineered Intelligence</h2>
+<div class="space-y-6">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                            We leverage a sophisticated dual-engine approach to neuro-analysis. By synthesizing spatial computer vision with large-scale linguistic reasoning, we provide clinicians with a comprehensive diagnostic toolkit that reduces error rates by up to 40% in early-stage pathology detection.
+                        </p>
+<div class="grid grid-cols-2 gap-8 pt-4">
+<div class="border-l-2 border-secondary/30 pl-4">
+<span class="block font-data-mono text-data-mono text-secondary mb-1">DENSITY ANALYSIS</span>
+<p class="font-body-md text-body-md text-on-surface">Sub-millimeter voxel accuracy in structural imaging.</p>
+</div>
+<div class="border-l-2 border-primary/30 pl-4">
+<span class="block font-data-mono text-data-mono text-primary mb-1">PREDICTIVE PATHS</span>
+<p class="font-body-md text-body-md text-on-surface">Algorithmic trajectory mapping for degenerative conditions.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Tech Stack Card -->
+<div class="md:col-span-4 flex flex-col gap-card-gap">
+<div class="glass-panel p-8 rounded-xl flex-1 border-l-4 border-l-secondary">
+<h3 class="font-label-caps text-label-caps text-secondary mb-4 uppercase tracking-widest">Core Infrastructure</h3>
+<div class="space-y-6">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-h2 text-h2 text-on-surface">Roboflow</span>
+<span class="material-symbols-outlined text-secondary">verified</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                                    Computer vision pipelines for high-velocity medical image annotation and model deployment.
+                                </p>
+</div>
+<div class="h-px bg-white/5"></div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-h2 text-h2 text-on-surface">Gemini AI</span>
+<span class="material-symbols-outlined text-primary">hub</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                                    Multimodal reasoning capabilities that interpret clinical reports alongside raw diagnostic data.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Text Block -->
+<div class="md:col-span-12 glass-panel p-10 rounded-xl">
+<div class="max-w-3xl">
+<h3 class="font-h2 text-h2 text-on-surface mb-6">The Clinical Mandate</h3>
+<div class="space-y-8 font-body-lg text-body-lg text-on-surface-variant leading-loose">
+<p>
+                                Modern medicine is currently navigating a data crisis. The volume of neuroimaging and patient telemetry generated daily far exceeds the cognitive bandwidth of even the most dedicated clinical teams. <span class="text-primary font-medium">Clinical Ether</span> was built to serve as an intelligent filter—a digital substrate that organizes noise into signals.
+                            </p>
+<p>
+                                Our platform is not designed to replace the physician, but to empower them. By automating the high-volume, low-context tasks of pattern recognition and anomaly detection, we return the gift of time to medical professionals, allowing them to focus on the nuanced art of patient care.
+                            </p>
+</div>
+<div class="mt-12 flex items-center space-x-6">
+<button class="px-8 py-4 bg-primary text-on-primary rounded-lg font-bold font-body-md shadow-[0_0_15px_rgba(173,198,255,0.3)] hover:scale-105 active:scale-95 transition-all">
+                                Review Documentation
+                            </button>
+<button class="px-8 py-4 border border-primary text-primary rounded-lg font-bold font-body-md hover:bg-primary/5 transition-all">
+                                Research Publications
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="border-t border-white/5 py-12 relative z-10">
+<div class="max-w-5xl mx-auto px-container-padding flex flex-col md:flex-row justify-between items-center text-on-surface-variant font-data-mono text-data-mono">
+<div>© 2024 Clinical Ether Systems. All Rights Reserved.</div>
+<div class="flex space-x-8 mt-4 md:mt-0">
+<a class="hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+<a class="hover:text-primary transition-colors" href="#">Ethical AI Framework</a>
+<a class="hover:text-primary transition-colors" href="#">API Status</a>
+</div>
+</div>
+</footer>
+<script>
+        // Subtle interaction script for glass panels
+        document.querySelectorAll('.glass-panel').forEach(panel => {
+            panel.addEventListener('mousemove', (e) => {
+                const rect = panel.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                panel.style.setProperty('--mouse-x', `${x}px`);
+                panel.style.setProperty('--mouse-y', `${y}px`);
+                
+                // Dynamic border glow effect
+                panel.style.borderImage = `radial-gradient(circle at ${x}px ${y}px, rgba(173,198,255,0.4), transparent 80%) 1`;
+            });
+
+            panel.addEventListener('mouseleave', () => {
+                panel.style.borderImage = 'none';
+                panel.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            });
+        });
+    </script>
+</body></html>

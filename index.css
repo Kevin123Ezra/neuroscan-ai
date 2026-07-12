@@ -1,0 +1,126 @@
+<<<<<<< HEAD
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  color-scheme: dark;
+  --surface: #0a0a0a;
+  --surface-glass: rgba(255, 255, 255, 0.05);
+  --surface-glass-strong: rgba(255, 255, 255, 0.08);
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --primary: #adc6ff;
+  --primary-strong: #4b8eff;
+  --secondary: #4edea3;
+  --tertiary: #ffb595;
+  --text: #e5e2e1;
+  --text-muted: #c1c6d7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--surface);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(75, 142, 255, 0.16), transparent 38%),
+    radial-gradient(circle at bottom right, rgba(78, 222, 163, 0.08), transparent 28%),
+    linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.medical-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.glass-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+}
+
+.glass-panel-strong {
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px rgba(173, 198, 255, 0.24);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 20px rgba(78, 222, 163, 0.2);
+}
+
+.soft-border {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.med-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.med-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(173, 198, 255, 0.12);
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #4b8eff 0%, #adc6ff 100%);
+  color: #001a41;
+  box-shadow: 0 0 24px rgba(75, 142, 255, 0.24);
+}
+
+.secondary-button {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid rgba(173, 198, 255, 0.32);
+}
+
+.ghost-button {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.progress-track {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #4b8eff 0%, #4edea3 100%);
+=======
+body {
+  margin: 0;
+  font-family: sans-serif;
+>>>>>>> 99a0c5503410b717a6c07fb418df4dcdf3664da4
+}

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Us | MRI Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .medical-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+        .blue-glow {
+            box-shadow: 0 0 20px rgba(75, 142, 255, 0.15);
+        }
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#ffb595",
+                        "on-error": "#690005",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-secondary-fixed": "#002113",
+                        "secondary": "#4edea3",
+                        "outline-variant": "#414755",
+                        "on-tertiary-fixed-variant": "#7c2e00",
+                        "surface-bright": "#3a3939",
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary": "#002e69",
+                        "inverse-on-surface": "#313030",
+                        "surface-container-low": "#1c1b1b",
+                        "on-background": "#e5e2e1",
+                        "inverse-primary": "#005bc1",
+                        "secondary-fixed": "#6ffbbe",
+                        "tertiary-fixed-dim": "#ffb595",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-container-highest": "#353534",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-tertiary-fixed": "#351000",
+                        "on-surface-variant": "#c1c6d7",
+                        "surface-variant": "#353534",
+                        "on-tertiary": "#571e00",
+                        "surface-container": "#201f1f",
+                        "on-error-container": "#ffdad6",
+                        "secondary-container": "#00a572",
+                        "primary-fixed": "#d8e2ff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "tertiary-container": "#ef6719",
+                        "primary": "#adc6ff",
+                        "error-container": "#93000a",
+                        "on-primary-container": "#00285c",
+                        "outline": "#8b90a0",
+                        "surface-dim": "#131313",
+                        "on-primary-fixed": "#001a41",
+                        "background": "#131313",
+                        "on-surface": "#e5e2e1",
+                        "primary-container": "#4b8eff",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#adc6ff",
+                        "on-secondary-container": "#00311f",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-primary-fixed-variant": "#004493",
+                        "on-tertiary-container": "#4c1a00",
+                        "on-secondary": "#003824",
+                        "surface": "#131313"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "container-padding": "24px",
+                        "unit": "8px",
+                        "card-gap": "24px"
+                    },
+                    "fontFamily": {
+                        "h1-mobile": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h2": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h1-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "h1": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="medical-grid min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 backdrop-blur-md bg-surface/40 border-b border-white/10 shadow-none">
+<div class="flex justify-between items-center px-container-padding py-unit w-full max-w-full mx-auto">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary active:scale-95 duration-200" data-icon="arrow_back">arrow_back</button>
+<h1 class="font-h2 text-h2 font-bold text-primary">MRI Analysis</h1>
+</div>
+<div class="w-10 h-10 rounded-full border border-primary/20 bg-primary-container/20 flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+</div>
+</div>
+</header>
+<main class="pt-24 px-container-padding max-w-7xl mx-auto space-y-12">
+<!-- Hero Section -->
+<section class="relative py-12 text-center md:text-left">
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-primary/10 blur-[100px] rounded-full"></div>
+<div class="relative z-10">
+<h2 class="font-h1 text-h1-mobile md:text-h1 mb-4 leading-tight">
+                    Our Mission: <br/>
+<span class="text-primary">Advancing Neuro-Diagnosis</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    Empowering radiologists and neurologists with state-of-the-art AI precision to decode the complexities of the human brain.
+                </p>
+</div>
+</section>
+<!-- Tech Integration Block -->
+<section class="glass-panel rounded-xl p-8 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="hub">hub</span>
+</div>
+<div class="relative z-10 grid md:grid-cols-2 gap-8 items-center">
+<div>
+<h3 class="font-h2 text-h2 text-secondary mb-4">Precision-Engineered Intelligence</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                        Our platform represents a sophisticated synthesis of computer vision and cognitive linguistics. We leverage <span class="text-white font-semibold">Roboflow</span> for high-fidelity MRI image segmentation, enabling pixel-perfect detection of neural anomalies.
+                    </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        This visual data is then processed by <span class="text-white font-semibold">Gemini AI</span>, which translates complex medical scans into structured, clinically actionable reports with human-like contextual understanding.
+                    </p>
+</div>
+<div class="aspect-video glass-panel rounded-lg flex items-center justify-center bg-black/40">
+<div class="w-full h-full bg-cover bg-center rounded-lg opacity-60" data-alt="A futuristic medical visualization showing neural pathways as glowing blue fiber optics merging with a stylized data stream. The lighting is cold and clinical, with sharp highlights and deep shadows, reflecting a high-tech laboratory environment. The color palette is dominated by dark obsidian and bright electric blues, creating a sense of advanced medical technology." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAEMLtsFGYvFD1gus3bE_w_6o26oRWNxlEF3NvhnY4QM4cN5axgnEe2vbNcbQBzLN6nkbERW8q5a7fRdWOFENqZbMRBGFc3MXC-JYKR40e8yG-vWbZ8rZLzNBknu_gsrbD2HnseRbEfW8vYvSAcvembJ6uryxduZ6bg49SeTd0V0ImT0YBW_27g06GdThA0ftVsrV8kS2jLBOn0MS8IYdnmyLf9SkLDLJAZ4g77JQ_uLYpJVp6mmlXE69-MrWmZ7nNJTvWYlANEFNtG')"></div>
+</div>
+</div>
+</section>
+<!-- Team Section -->
+<section>
+<div class="flex items-end justify-between mb-8">
+<div>
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase">Expertise</span>
+<h3 class="font-h1 text-h2 mt-2">The Minds Behind the Tech</h3>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-card-gap">
+<!-- Team Member 1 -->
+<div class="glass-panel rounded-xl p-6 group hover:border-primary/50 transition-all duration-300">
+<div class="aspect-square rounded-lg mb-6 overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Professional headshot of a female neuroscientist in a modern glass-walled office environment. She is wearing a minimal professional outfit, and the lighting is soft, cinematic, and warm, contrasting with the cool blue digital displays in the background. The style is sharp, high-end corporate photography with a shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATZxOZRFKxqPNTcN6TxK_1X32mnCiPRY-t7X05ZpduRN7MBHnRE7cgSz5CR-9Bam-IJIa3nPFwoeUKwFXQo-WHzzYTJXCOGb54ZPSA-CWaYehlDQovrdnP6hWajhmINWVhXYUSkjeICzgtF78Z9XZzxBhn22q_ws1c6IsD7Kl0YDkpvp7oS-bh0nDwlkyXauxOdIE59o75EsxLDiLsTeexedGLKtoLU6krMlznXq43ICc-31_jAfoeE7K1C0h5pCYfnD0coAR4jYTe"/>
+</div>
+<h4 class="font-h2 text-body-lg font-bold">Dr. Elena Vance</h4>
+<p class="font-label-caps text-label-caps text-primary mb-2">Chief Medical Officer</p>
+<p class="text-on-surface-variant font-body-md text-sm">Specializing in diagnostic neuro-radiology and AI-assisted workflow optimization.</p>
+</div>
+<!-- Team Member 2 -->
+<div class="glass-panel rounded-xl p-6 group hover:border-primary/50 transition-all duration-300">
+<div class="aspect-square rounded-lg mb-6 overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Portrait of a male machine learning engineer in a high-tech lab. He is surrounded by monitors displaying brain scans and code snippets. The lighting is dark with vibrant neon blue accents. The style is sleek, modern, and highlights a cutting-edge technological atmosphere with deep blacks and sharp blue highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClXprHkWGusAnfEiIipHdQ9S8Sd1coefQzTdFlHFbLEClqgVkNQnKImBjIVVeaywVXE8YcLr5bHCKAf4-DON-gqSo902PzQVXg8qqfwwwHJ5_NfbL6lBDYG5rLOxNvz5iDWZSAZbrFn7CYgPS0AvhuKoCtY6b3bTRUqhr_o0DRTS3rcM1PIxt8c3pBfkGGW5_PvEg7eTjsFhvdmzTgQTBVQOmmTCDTbf1F9rHOZZ8-GJd2ufbMULLUZEOxn-3pK6-IJYlE2VvuiDIR"/>
+</div>
+<h4 class="font-h2 text-body-lg font-bold">Marcus Thorne</h4>
+<p class="font-label-caps text-label-caps text-primary mb-2">Head of Computer Vision</p>
+<p class="text-on-surface-variant font-body-md text-sm">Pioneer in Roboflow-based medical imaging models and predictive neuro-analytics.</p>
+</div>
+<!-- Team Member 3 -->
+<div class="glass-panel rounded-xl p-6 group hover:border-primary/50 transition-all duration-300">
+<div class="aspect-square rounded-lg mb-6 overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Headshot of a female AI researcher with a minimalist, high-fashion aesthetic. The background is a blurred digital interface with glowing circuit patterns. Lighting is bright, high-key, and clean, emphasizing a futuristic and optimistic tone. The primary colors are white, silver, and soft cyan." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCagSypCPvm3iySjzY6Za3NHcTq2S-1UGXd4XTaSBVR8gp_cfTS6AuWHRZbYTdNQuNyCDXCD--uZPqrpofjoq_q1EPzfy3RN4pHYRh5fCxpAAZK7lU2n_biSZmt7RjX_5JGxovgAOfQspaUGeoMhQGJkcAf1Eb-dn4GBS_ky2GAszJaiG5wYBr5hxGU5rT4Aa65XdG9-xpvzpn5vIoavX7OxSVN3aB1RDuYVGeLkuQYNcIqgCDNEUZjyn4ActwcawrRzXWQRP6QyCJl"/>
+</div>
+<h4 class="font-h2 text-body-lg font-bold">Dr. Sarah Chen</h4>
+<p class="font-label-caps text-label-caps text-primary mb-2">Lead AI Scientist</p>
+<p class="text-on-surface-variant font-body-md text-sm">Expert in Gemini LLM fine-tuning for specialized medical report generation and clinical validation.</p>
+</div>
+<!-- Team Member 4 -->
+<div class="glass-panel rounded-xl p-6 group hover:border-primary/50 transition-all duration-300">
+<div class="aspect-square rounded-lg mb-6 overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Portrait of a male software architect standing in front of a massive server array illuminated by soft amber and teal lights. He has an authoritative but approachable expression. The style is industrial-modern, with clean lines, high contrast, and a professional, technological feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq0ceqsv0Ffitt4ypJfu6q2zVlrzZvYInVTO4GCgdwrPAu6yjFmwC04Ct0VCacwiXJ-DVnznCXIpGp1uSDn9IvEZERi7LSE6fougkUrLLwrtUFXiXQ4I331QMt4IGBaao8j37szPyUsDxzF6cgKb1vQo94034xFgj8B5CECA7btb-p2w2zaglusRUaGfLIuxjEJws-wPy70cJQF7OXX8DgePMlzZQTu3sk0NCIJhz3nxMax09U48bSPltlqZeOtdIRYUTNsj0edzuC"/>
+</div>
+<h4 class="font-h2 text-body-lg font-bold">Julian Krell</h4>
+<p class="font-label-caps text-label-caps text-primary mb-2">System Architect</p>
+<p class="text-on-surface-variant font-body-md text-sm">Ensuring the scalability and security of mission-critical healthcare infrastructure.</p>
+</div>
+</div>
+</section>
+<!-- Values Section -->
+<section class="grid md:grid-cols-3 gap-card-gap">
+<div class="p-6">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="verified_user">verified_user</span>
+<h5 class="font-h2 text-body-lg mb-2">Uncompromising Trust</h5>
+<p class="font-body-md text-sm text-on-surface-variant">We adhere to the highest HIPAA standards, ensuring every scan is handled with absolute privacy.</p>
+</div>
+<div class="p-6">
+<span class="material-symbols-outlined text-secondary mb-4" data-icon="speed">speed</span>
+<h5 class="font-h2 text-body-lg mb-2">Rapid Insights</h5>
+<p class="font-body-md text-sm text-on-surface-variant">Reducing diagnosis time from days to seconds, allowing clinicians to focus on treatment.</p>
+</div>
+<div class="p-6">
+<span class="material-symbols-outlined text-tertiary mb-4" data-icon="diversity_3">diversity_3</span>
+<h5 class="font-h2 text-body-lg mb-2">Global Access</h5>
+<p class="font-body-md text-sm text-on-surface-variant">Democratizing neuro-diagnostic tools for hospitals regardless of their geographic location.</p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 backdrop-blur-lg bg-surface-container-low/60 border-t border-white/10 shadow-none">
+<div class="flex justify-around items-center px-4 py-2 w-full">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-secondary transition-all active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<!-- Analysis -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-secondary transition-all active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<span class="font-label-caps text-label-caps">Analysis</span>
+</a>
+<!-- Treatment -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-secondary transition-all active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span class="font-label-caps text-label-caps">Treatment</span>
+</a>
+<!-- About (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container/40 text-on-secondary-container rounded-full p-2 ring-1 ring-secondary/20 active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="info" style="font-variation-settings: 'FILL' 1;">info</span>
+<span class="font-label-caps text-label-caps">About</span>
+</a>
+</div>
+</nav>
+<script>
+        // Micro-interactions for glass panels
+        document.querySelectorAll('.glass-panel').forEach(panel => {
+            panel.addEventListener('mousemove', (e) => {
+                const rect = panel.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                panel.style.setProperty('--mouse-x', `${x}px`);
+                panel.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body></html>

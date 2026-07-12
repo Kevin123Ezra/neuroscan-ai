@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clinical Ether | Precision MRI Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-panel-high {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .medical-glow {
+            box-shadow: 0 0 20px rgba(173, 198, 255, 0.15);
+        }
+        .pulse-animation {
+            animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .7; }
+        }
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed-dim": "#4edea3",
+                      "on-background": "#e5e2e1",
+                      "surface": "#131313",
+                      "on-error-container": "#ffdad6",
+                      "on-tertiary-container": "#4c1a00",
+                      "on-surface-variant": "#c1c6d7",
+                      "on-tertiary-fixed": "#351000",
+                      "primary": "#adc6ff",
+                      "surface-container": "#201f1f",
+                      "inverse-surface": "#e5e2e1",
+                      "surface-dim": "#131313",
+                      "secondary": "#4edea3",
+                      "tertiary-fixed": "#ffdbcc",
+                      "on-secondary-fixed": "#002113",
+                      "on-primary": "#002e69",
+                      "on-error": "#690005",
+                      "inverse-on-surface": "#313030",
+                      "outline": "#8b90a0",
+                      "tertiary-container": "#ef6719",
+                      "tertiary-fixed-dim": "#ffb595",
+                      "tertiary": "#ffb595",
+                      "primary-fixed-dim": "#adc6ff",
+                      "primary-fixed": "#d8e2ff",
+                      "secondary-container": "#00a572",
+                      "surface-container-highest": "#353534",
+                      "outline-variant": "#414755",
+                      "on-secondary-container": "#00311f",
+                      "on-primary-fixed-variant": "#004493",
+                      "on-surface": "#e5e2e1",
+                      "surface-container-high": "#2a2a2a",
+                      "error": "#ffb4ab",
+                      "on-tertiary-fixed-variant": "#7c2e00",
+                      "on-tertiary": "#571e00",
+                      "surface-tint": "#adc6ff",
+                      "surface-container-lowest": "#0e0e0e",
+                      "surface-container-low": "#1c1b1b",
+                      "on-secondary-fixed-variant": "#005236",
+                      "surface-bright": "#3a3939",
+                      "on-primary-fixed": "#001a41",
+                      "background": "#131313",
+                      "error-container": "#93000a",
+                      "primary-container": "#4b8eff",
+                      "on-primary-container": "#00285c",
+                      "on-secondary": "#003824",
+                      "inverse-primary": "#005bc1",
+                      "surface-variant": "#353534",
+                      "secondary-fixed": "#6ffbbe"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "gutter": "16px",
+                      "container-padding": "24px",
+                      "card-gap": "24px"
+              },
+              "fontFamily": {
+                      "h2": ["Inter"],
+                      "h1-mobile": ["Inter"],
+                      "h1": ["Inter"],
+                      "data-mono": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-caps": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "h1-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "h1": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-hidden h-screen flex flex-col">
+<!-- Neural Pulse Shader Background -->
+
+<!-- TopNavBar -->
+<header class="z-50 w-full top-0 sticky bg-surface/40 backdrop-blur-xl border-b border-on-surface/10 shadow-[0_0_20px_rgba(173,198,255,0.1)] h-20 flex justify-between items-center px-container-padding">
+<div class="flex items-center gap-8">
+<h1 class="text-h2 font-h2 text-primary tracking-tight">Clinical Ether</h1>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md transition-all" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md text-body-md" href="#">Analysis</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md text-body-md" href="#">Treatment</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md text-body-md" href="#">About</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-variant/20">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-variant/20">settings</button>
+<div class="h-10 w-10 rounded-full border border-primary/30 overflow-hidden ml-2">
+<img class="w-full h-full object-cover" data-alt="Professional clinical headshot of a female neurologist with a friendly, expert expression, wearing a white lab coat with a subtle Clinical Ether logo on the collar. The background is a clean, softly lit medical research office with deep blue tones and glass elements to maintain the clinical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI5OnlOztwWcrd5YFiWRiLtf3CZPRZ9JC8wIqiy6lYbPD8kVn_1IheBuUZ_5Hze5tfEXTUgaIHNTIFcUCfDOQy6nuDboTErOOdqSWW-dhp5zyUVQTVqtFY5Qb2BJicCulL6fNUKMc8FjuQZxl_X-Ag0QkipryC5nsJUNmTMPEVWkjgaZzbFPhdK69cLUZzmdARbabygzK4n16GIMxkh0p5hQI8b0mRQdcwy9oYmQssC3FkJ3Z3DqaSz1brebBEQrnA3kP22LKA86hf"/>
+</div>
+</div>
+</header>
+<main class="flex-1 relative z-10 grid grid-cols-12 gap-gutter px-container-padding py-unit h-full overflow-hidden items-center">
+<!-- Left: Branding & CTA -->
+<div class="col-span-12 lg:col-span-3 flex flex-col justify-center gap-6">
+<div class="space-y-2">
+<span class="text-label-caps font-label-caps text-secondary uppercase tracking-widest bg-secondary/10 px-3 py-1 rounded-full w-fit">Advanced Diagnostics</span>
+<h2 class="text-h1 font-h1 leading-tight text-on-background">Precision <br/><span class="text-primary">MRI Analysis</span></h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-sm">
+                    Utilizing deep-layered neural processing to identify cortical anomalies with unprecedented granular accuracy.
+                </p>
+</div>
+<div class="flex flex-col gap-4 mt-4">
+<button class="bg-primary-container hover:bg-primary text-on-primary-container font-bold py-4 px-8 rounded-xl flex items-center justify-between group transition-all active:scale-95 medical-glow">
+<span>Start New Analysis</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">add_circle</span>
+</button>
+<button class="border border-outline-variant hover:border-primary text-on-surface py-4 px-8 rounded-xl flex items-center justify-center gap-2 transition-all hover:bg-surface-variant/20">
+<span class="material-symbols-outlined">history</span>
+<span>View Recent Scans</span>
+</button>
+</div>
+<div class="mt-8 glass-panel p-4 rounded-xl border-l-4 border-secondary">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant">SYSTEM STATUS</span>
+</div>
+<p class="text-data-mono font-data-mono text-secondary">All processing nodes active. Low latency (12ms).</p>
+</div>
+</div>
+<!-- Center: 3D Visualization -->
+<div class="col-span-12 lg:col-span-6 relative h-full flex items-center justify-center py-10">
+<div class="glass-panel-high rounded-3xl w-full h-[80vh] flex items-center justify-center relative overflow-hidden medical-glow group">
+<!-- Brain MRI Overlay -->
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLuZ4jT8zEinbJhTj0cnKWdzEOQUHXl1lg2RRRc8yeX9VZ_9V59k0zGCDrI9A30r-E6lP8vdRHfiL8ihBpZwn8lroqqDkCEAwdPe-8ugGL-gG0VTo7XodPVCONmDkeXD96_anYyjedaA0gvPfVVf1v8JlkLRO9-wb7b2iw6hZp9aJZMywmIkbpsTYuhoZcBA1DPsrF1DzNdwwtUuHps7IjfYyQi8qzE4T-DRHbapAvtKQnqygGtcL75jJwg6')"></div>
+<!-- Scanning Effect Line -->
+<div class="absolute top-0 left-0 w-full h-[2px] bg-primary shadow-[0_0_15px_rgba(173,198,255,0.8)] animate-[scan_6s_linear_infinite] z-20 opacity-40"></div>
+<!-- Target Reticles -->
+<div class="absolute inset-0 border-[40px] border-transparent pointer-events-none z-10">
+<div class="absolute top-10 left-10 w-12 h-12 border-t-2 border-l-2 border-primary/40"></div>
+<div class="absolute top-10 right-10 w-12 h-12 border-t-2 border-r-2 border-primary/40"></div>
+<div class="absolute bottom-10 left-10 w-12 h-12 border-b-2 border-l-2 border-primary/40"></div>
+<div class="absolute bottom-10 right-10 w-12 h-12 border-b-2 border-r-2 border-primary/40"></div>
+</div>
+<!-- Floating Data Points -->
+<div class="absolute bottom-8 left-8 glass-panel p-4 rounded-lg z-20 flex flex-col gap-1 backdrop-blur-md">
+<span class="text-label-caps font-label-caps text-on-surface-variant">CURRENT SUBJECT</span>
+<span class="text-body-md font-bold text-primary">SCAN_ID: ETH-4092-B</span>
+</div>
+</div>
+</div>
+<!-- Right: Metrics & Feed -->
+<div class="col-span-12 lg:col-span-3 flex flex-col gap-gutter">
+<!-- Confidence Metric Card -->
+<div class="glass-panel p-6 rounded-2xl flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<h3 class="text-label-caps font-label-caps text-on-surface-variant">CONFIDENCE METRICS</h3>
+<span class="material-symbols-outlined text-primary">query_stats</span>
+</div>
+<div class="space-y-4">
+<div class="space-y-2">
+<div class="flex justify-between text-data-mono font-data-mono">
+<span>Diagnostic Certainty</span>
+<span class="text-secondary">98.4%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[98%] medical-glow"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-data-mono font-data-mono">
+<span>Noise Reduction</span>
+<span class="text-primary">92.1%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[92%] medical-glow"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Analysis Feed -->
+<div class="glass-panel flex-1 rounded-2xl p-6 flex flex-col gap-4 overflow-hidden">
+<h3 class="text-label-caps font-label-caps text-on-surface-variant border-b border-white/5 pb-2">LIVE ANALYSIS FEED</h3>
+<div class="flex-1 overflow-y-auto space-y-4 pr-2 custom-scrollbar">
+<div class="flex gap-3">
+<div class="w-1 bg-primary rounded-full"></div>
+<div>
+<p class="text-data-mono font-data-mono text-on-surface">Cerebellum mapping complete.</p>
+<span class="text-[10px] text-on-surface-variant">0.4s ago</span>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="w-1 bg-secondary-fixed-dim rounded-full"></div>
+<div>
+<p class="text-data-mono font-data-mono text-on-surface">Vascular anomaly detected (Region-4).</p>
+<span class="text-[10px] text-on-surface-variant">2.1s ago</span>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="w-1 bg-on-surface-variant/20 rounded-full"></div>
+<div>
+<p class="text-data-mono font-data-mono text-on-surface">Normalizing sagittal plane 24...</p>
+<span class="text-[10px] text-on-surface-variant">4.8s ago</span>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="w-1 bg-primary rounded-full pulse-animation"></div>
+<div>
+<p class="text-data-mono font-data-mono text-on-surface">Synthesizing 3D neural net...</p>
+<span class="text-[10px] text-on-surface-variant">Just now</span>
+</div>
+</div>
+</div>
+<button class="w-full text-center py-2 text-label-caps font-label-caps text-primary hover:text-white transition-colors">FULL REPORT DETAILS</button>
+</div>
+</div>
+</main>
+<!-- Bottom Footer Status -->
+<footer class="h-12 bg-surface-container-lowest border-t border-white/5 flex items-center justify-between px-container-padding relative z-10">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed-dim animate-pulse"></div>
+<span class="text-data-mono font-data-mono text-on-surface-variant uppercase text-[10px]">Cloud Engine Linked</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">security</span>
+<span class="text-data-mono font-data-mono text-on-surface-variant uppercase text-[10px]">HIPAA Compliant</span>
+</div>
+</div>
+<div class="text-data-mono font-data-mono text-on-surface-variant text-[10px] flex gap-4">
+<span>Lat: 40.7128 N</span>
+<span>Lon: 74.0060 W</span>
+<span>VER: 4.2.0-STABLE</span>
+</div>
+</footer>
+<style>
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(173, 198, 255, 0.3);
+            border-radius: 10px;
+        }
+    </style>
+<script>
+        // Micro-interaction for the Scanning line
+        const scanLine = document.querySelector('.animate-\[scan_6s_linear_infinite\]');
+        
+        // Randomly update metrics for subtle "live" effect
+        setInterval(() => {
+            const cert = document.querySelector('.text-secondary');
+            if(cert) {
+                const current = 98.4;
+                const jitter = (Math.random() * 0.2 - 0.1).toFixed(1);
+                cert.innerText = `${(parseFloat(current) + parseFloat(jitter)).toFixed(1)}%`;
+            }
+        }, 3000);
+    </script>
+</body></html>
