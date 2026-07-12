@@ -50,9 +50,6 @@ export default function AboutUs({ onBack }: { onBack: () => void }) {
  
         <section className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary">
-              Mission brief 2024
-            </div>
             <motion.h2
               className="max-w-3xl text-4xl font-extrabold leading-tight text-white sm:text-5xl"
               initial={{ opacity: 0, y: -14 }}
@@ -103,7 +100,6 @@ export default function AboutUs({ onBack }: { onBack: () => void }) {
             </div>
  
             <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5">
-              <div className="text-[11px] uppercase tracking-[0.28em] text-on-surface-variant">Clinical mandate</div>
               <p className="mt-3 text-sm leading-7 text-on-surface-variant">
                 The platform is not meant to replace clinicians. It should feel like a focused
                 diagnostic assistant: precise, calm, and easy to scan when the task becomes
