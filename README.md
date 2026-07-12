@@ -70,7 +70,7 @@ npm run dev
 
 ## 🌐 Live Demo
 
-Hosted at: [https://neuroscanai-rosy.vercel.app/](https://neuroscanai-rosy.vercel.app/)
+Hosted at: [https://neuroscan-ai-seven.vercel.app/](https://neuroscan-ai-seven.vercel.app/)
 
 ## 💡 Motivation
 
