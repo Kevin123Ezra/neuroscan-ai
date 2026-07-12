@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -118,9 +117,4 @@ select {
 
 .progress-fill {
   background: linear-gradient(90deg, #4b8eff 0%, #4edea3 100%);
-=======
-body {
-  margin: 0;
-  font-family: sans-serif;
->>>>>>> 99a0c5503410b717a6c07fb418df4dcdf3664da4
 }

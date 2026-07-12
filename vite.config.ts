@@ -15,10 +15,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react()],
 
     define: {
-<<<<<<< HEAD
-=======
       "process.env.GEMINI_API_KEY": JSON.stringify(env.GEMINI_API_KEY),
->>>>>>> 99a0c5503410b717a6c07fb418df4dcdf3664da4
       "process.env.ROBOFLOW_API_KEY": JSON.stringify(env.ROBOFLOW_API_KEY),
       "process.env.ROBOFLOW_MODEL": JSON.stringify(env.ROBOFLOW_MODEL),
       "process.env.ROBOFLOW_VERSION": JSON.stringify(env.ROBOFLOW_VERSION),
